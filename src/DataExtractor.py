@@ -1,6 +1,11 @@
 import pandas as pd
+from pathlib import Path
 from docx import Document
-reviewDoc = "./BookReviews.docx"
+
+# Build the file path to the review doc in the data folder
+script_dir = Path(__file__).parent
+parent_dir = script_dir.parent
+reviewDoc = parent_dir / "data" / "sampleBookReviews.docx"
 
 class Review:
     def __init__(self, title):
@@ -50,12 +55,15 @@ def readDoc():
         revCounter = 0
 
         # we cant iterate through paragraphs and tables at the same time, so first we read the titles and text contents
-        # TODO: add text content to review objects
         for para in document.paragraphs:
             if para.style.name == "Heading 2":
                 reviews.append(Review(para.text))
             if para.style.name == "Heading 4":
                 reviews[-1].setSeries(para.text)
+            # if para.style.name == "Normal":
+            #     # TODO: add text content to review objects
+            #     # never tested this idk if it works yet
+            #     reviews[-1].setTextContent(para.text)
 
         # next iterate through tables and add them to review objects
         for table in document.tables:
