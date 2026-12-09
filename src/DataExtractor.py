@@ -70,7 +70,9 @@ def readDoc():
             reviews[revCounter].setAuthor(table.cell(1,0).text)
             reviews[revCounter].setDateFinished(table.cell(1,1).text)
             reviews[revCounter].setGenre(table.cell(1,2).text)
-            reviews[revCounter].setStarRating(table.cell(1,3).text)
+            # parse star rating into a regular integer
+            sliceIndex = table.cell(1,3).text.find("/")
+            reviews[revCounter].setStarRating(table.cell(1,3).text[:sliceIndex])
             revCounter += 1
 
         return reviews
